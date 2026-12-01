@@ -1,0 +1,9 @@
+pypdf
+reportlab
+pillow
+pytest
+openai
+fastapi
+uvicorn
+python-multipart
+httpx

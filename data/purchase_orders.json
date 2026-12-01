@@ -1,0 +1,17 @@
+{
+  "PO-1001": {"vendor_id": "V001", "date": "2026-10-20", "status": "open", "currency": "INR",
+    "lines": [{"desc": "A4 Paper Ream", "qty": 500, "unit_price": 250.0},
+              {"desc": "Printer Toner Cartridge", "qty": 20, "unit_price": 3000.0}]},
+  "PO-1002": {"vendor_id": "V001", "date": "2026-10-28", "status": "open", "currency": "INR",
+    "lines": [{"desc": "Ergonomic Office Chair", "qty": 40, "unit_price": 6500.0}]},
+  "PO-2001": {"vendor_id": "V002", "date": "2026-07-01", "status": "closed", "currency": "INR",
+    "lines": [{"desc": "Cloud Hosting - Q3 2026", "qty": 1, "unit_price": 240000.0}]},
+  "PO-2002": {"vendor_id": "V002", "date": "2026-10-01", "status": "open", "currency": "INR",
+    "lines": [{"desc": "Cloud Hosting - Q4 2026", "qty": 1, "unit_price": 240000.0}]},
+  "PO-3003": {"vendor_id": "V003", "date": "2026-10-15", "status": "open", "currency": "INR",
+    "lines": [{"desc": "Managed Support Hours", "qty": 400, "unit_price": 1000.0}]},
+  "PO-5001": {"vendor_id": "V005", "date": "2026-10-01", "status": "open", "currency": "INR",
+    "lines": [{"desc": "Housekeeping Services - Oct 2026", "qty": 1, "unit_price": 80000.0}]},
+  "PO-5002": {"vendor_id": "V005", "date": "2026-11-01", "status": "open", "currency": "INR",
+    "lines": [{"desc": "Housekeeping Services - Nov 2026", "qty": 1, "unit_price": 80000.0}]}
+}

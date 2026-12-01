@@ -1,0 +1,31 @@
+{
+  "min_text_chars": 40,
+  "min_field_confidence": 0.75,
+  "amount_rounding_tolerance": 1.0,
+  "tax_rate_tolerance": 0.005,
+  "po_amount_tolerance_pct": 2.0,
+  "po_amount_tolerance_cap": 5000,
+  "unit_price_tolerance_pct": 2.0,
+  "auto_approval_limit": 500000,
+  "max_invoice_age_days": 180,
+  "inferred_po": {
+    "auto_approve": true,
+    "min_score": 0.85,
+    "min_margin": 0.15
+  },
+  "near_duplicate": {
+    "amount_pct": 0.5,
+    "same_po_days": 3,
+    "min_digits": 3
+  },
+  "llm": {
+    "enabled": true,
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "vision_model": null,
+    "max_tokens": 1500,
+    "confidence": 0.8,
+    "force_review": false,
+    "max_chars": 20000
+  }
+}

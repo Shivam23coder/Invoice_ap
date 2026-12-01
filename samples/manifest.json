@@ -1,0 +1,81 @@
+[
+  {
+    "file": "01_happy_clean.pdf",
+    "expected": "AUTO_APPROVE",
+    "edge_case": "baseline",
+    "what": "Clean invoice, explicit PO, numbers match exactly"
+  },
+  {
+    "file": "02_dup_exact_reformatted.pdf",
+    "expected": "REJECT",
+    "edge_case": "C. duplicates",
+    "what": "Same invoice re-sent with lowercase number, different layout/date format"
+  },
+  {
+    "file": "03_dup_near_suffix.pdf",
+    "expected": "ROUTE_TO_REVIEW",
+    "edge_case": "C. duplicates",
+    "what": "Re-submission under a NEW number (suffix R): same amount, same PO"
+  },
+  {
+    "file": "04_price_variance.pdf",
+    "expected": "ROUTE_TO_REVIEW",
+    "edge_case": "baseline",
+    "what": "Unit price 3.1% above PO and total over tolerance"
+  },
+  {
+    "file": "05_split_1_of_4.pdf",
+    "expected": "AUTO_APPROVE",
+    "edge_case": "A. split billing",
+    "what": "First partial invoice on a 400-hour PO"
+  },
+  {
+    "file": "06_split_2_of_4.pdf",
+    "expected": "AUTO_APPROVE",
+    "edge_case": "A. split billing",
+    "what": "Second partial invoice, identical amount (must NOT be flagged as duplicate)"
+  },
+  {
+    "file": "07_split_3_of_4_overbill.pdf",
+    "expected": "ROUTE_TO_REVIEW",
+    "edge_case": "A. split billing",
+    "what": "Cumulative billing would exceed PO (150h vs 100h left)"
+  },
+  {
+    "file": "08_split_4_of_4_final.pdf",
+    "expected": "AUTO_APPROVE",
+    "edge_case": "A. split billing",
+    "what": "Final 100h exactly closes the PO (rejected #3 did not consume balance)"
+  },
+  {
+    "file": "09_implied_po_unique.pdf",
+    "expected": "AUTO_APPROVE",
+    "edge_case": "B. implied PO",
+    "what": "No PO number, GST embedded in total; one open Nimbus PO fits (closed Q3 PO ignored)"
+  },
+  {
+    "file": "10_implied_po_ambiguous.pdf",
+    "expected": "ROUTE_TO_REVIEW",
+    "edge_case": "B. implied PO",
+    "what": "No PO number; two open POs (Oct, Nov) fit identically - must not guess"
+  },
+  {
+    "file": "11_missing_number_and_date.pdf",
+    "expected": "REQUEST_INFO",
+    "edge_case": "D. incomplete docs",
+    "what": "No invoice number, no date"
+  },
+  {
+    "file": "12_scanned_image.pdf",
+    "expected": "ROUTE_TO_REVIEW",
+    "edge_case": "D. incomplete docs",
+    "what": "Image-only scan: no text layer"
+  },
+  {
+    "file": "13_unusual_layout.pdf",
+    "expected_no_llm": "REQUEST_INFO",
+    "expected_llm": "AUTO_APPROVE",
+    "edge_case": "E. unusual layout (hybrid)",
+    "what": "Labels regex does not know. Regex alone cannot read number/date/total; LLM fallback must fill them, grounded in the text"
+  }
+]

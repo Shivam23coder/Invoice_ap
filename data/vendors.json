@@ -1,0 +1,7 @@
+{
+  "V001": {"name": "Acme Office Supplies Pvt Ltd", "aliases": ["Acme Office Supplies"], "gstin": "06AABCA1234F1Z5", "status": "approved", "tax_rate": 0.18},
+  "V002": {"name": "Nimbus Cloud Services", "aliases": [], "gstin": "29AAECN5678K1Z2", "status": "approved", "tax_rate": 0.18},
+  "V003": {"name": "Orbit IT Services", "aliases": [], "gstin": "07AAGCO9012M1Z8", "status": "approved", "tax_rate": 0.18},
+  "V004": {"name": "Shadow Traders", "aliases": [], "gstin": "09AAXCS7777Q1Z3", "status": "blocked", "tax_rate": 0.18},
+  "V005": {"name": "Brightline Facilities", "aliases": [], "gstin": "27AABCB3456P1Z1", "status": "approved", "tax_rate": 0.18}
+}
