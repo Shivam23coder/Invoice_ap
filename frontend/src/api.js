@@ -77,6 +77,13 @@ export const api = {
   getReport: (stem) =>
     request(`/reports/${encodeURIComponent(stem)}`),
 
+  createPurchaseOrder: (payload) =>
+    request("/purchase-orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }),
+
   pdfUrl: (filename) =>
     `${API_BASE}/api/pdf/${encodeURIComponent(filename)}`,
 };

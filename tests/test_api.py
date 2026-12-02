@@ -6,11 +6,14 @@ from api.main import create_app
 
 
 def _client(tmp_path: Path) -> TestClient:
+    import shutil
+    data_dir = tmp_path / "data"
+    shutil.copytree(Path(__file__).resolve().parent.parent / "data", data_dir)
     samples_dir = tmp_path / "samples"
     out_dir = tmp_path / "out"
     make_samples.main(samples_dir)
     app = create_app(
-        data_dir=Path(__file__).resolve().parent.parent / "data",
+        data_dir=data_dir,
         samples_dir=samples_dir,
         out_dir=out_dir,
         ledger_path=out_dir / "ledger.json",
@@ -86,3 +89,24 @@ def test_upload_pdf_and_reject_invalid_upload(tmp_path: Path):
 
     bad_magic = client.post("/api/process", files={"file": ("fake.pdf", b"not a pdf", "application/pdf")})
     assert bad_magic.status_code == 400
+
+
+def test_create_purchase_order_is_immutable_once_placed(tmp_path: Path):
+    client = _client(tmp_path)
+    payload = {
+        "po_id": "PO-6001",
+        "vendor_id": "V001",
+        "date": "2026-12-02",
+        "currency": "INR",
+        "lines": [{"desc": "Laptop Stand", "qty": 10, "unit_price": 1500.0}],
+    }
+    created = client.post("/api/purchase-orders", json=payload)
+    assert created.status_code == 200
+    assert created.json()["po_id"] == "PO-6001"
+    assert any(p["po_id"] == "PO-6001" for p in created.json()["state"]["purchase_orders"])
+
+    duplicate = client.post("/api/purchase-orders", json=payload)
+    assert duplicate.status_code == 409
+
+    bad_vendor = client.post("/api/purchase-orders", json={**payload, "po_id": "PO-6002", "vendor_id": "V999"})
+    assert bad_vendor.status_code == 400

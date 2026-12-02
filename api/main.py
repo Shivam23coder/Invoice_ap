@@ -34,6 +34,20 @@ class ProcessOptions(BaseModel):
     as_of: Optional[str] = None
 
 
+class POLineInput(BaseModel):
+    desc: str
+    qty: float
+    unit_price: float
+
+
+class POCreateRequest(BaseModel):
+    po_id: str
+    vendor_id: str
+    date: str
+    currency: str = "INR"
+    lines: list[POLineInput]
+
+
 def _parse_as_of(raw: Optional[str]) -> date:
     if not raw or raw == "demo":
         return DEFAULT_AS_OF
@@ -169,6 +183,44 @@ def create_app(
     def get_state(use_llm: bool = False) -> dict[str, Any]:
         proc = make_processor(use_llm=use_llm)
         return build_state(proc)
+
+    @app.post("/api/purchase-orders")
+    def create_purchase_order(payload: POCreateRequest) -> dict[str, Any]:
+        po_id = payload.po_id.strip().upper()
+        if not po_id:
+            raise HTTPException(status_code=400, detail="PO ID is required.")
+        try:
+            date.fromisoformat(payload.date)
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=f"Invalid date '{payload.date}'. Expected YYYY-MM-DD.") from exc
+        if not payload.lines:
+            raise HTTPException(status_code=400, detail="At least one line item is required.")
+        for line in payload.lines:
+            if not line.desc.strip() or line.qty <= 0 or line.unit_price < 0:
+                raise HTTPException(status_code=400, detail="Each line item needs a description, qty > 0, and unit_price >= 0.")
+
+        vendors = json.loads((d_dir / "vendors.json").read_text(encoding="utf-8"))
+        if payload.vendor_id not in vendors:
+            raise HTTPException(status_code=400, detail=f"Unknown vendor '{payload.vendor_id}'.")
+
+        pos_path = d_dir / "purchase_orders.json"
+        pos = json.loads(pos_path.read_text(encoding="utf-8"))
+        if po_id in pos:
+            raise HTTPException(status_code=409, detail=f"PO '{po_id}' already exists and cannot be edited once placed.")
+
+        pos[po_id] = {
+            "vendor_id": payload.vendor_id,
+            "date": payload.date,
+            "status": "open",
+            "currency": payload.currency.strip().upper() or "INR",
+            "lines": [
+                {"desc": line.desc.strip(), "qty": line.qty, "unit_price": line.unit_price}
+                for line in payload.lines
+            ],
+        }
+        pos_path.write_text(json.dumps(pos, indent=2) + "\n", encoding="utf-8")
+        proc = make_processor(use_llm=False)
+        return {"po_id": po_id, "purchase_order": pos[po_id], "state": build_state(proc)}
 
     @app.post("/api/process")
     async def process_upload(

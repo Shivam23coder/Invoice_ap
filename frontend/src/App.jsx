@@ -281,6 +281,11 @@ export default function App() {
           <PurchaseOrdersPanel
             purchaseOrders={state.purchase_orders}
             vendors={state.vendors}
+            onCreatePO={async (payload) => {
+              const data = await api.createPurchaseOrder(payload);
+              setState(data.state);
+              return data;
+            }}
           />
         ) : (
           <LedgerPanel
