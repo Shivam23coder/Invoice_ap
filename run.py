@@ -8,6 +8,12 @@ from pathlib import Path
 from pipeline.pipeline import Processor
 from pipeline.report import to_console, to_markdown
 
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 ROOT = Path(__file__).parent
 AS_OF = date(2026, 11, 29)   # fixed so the demo is reproducible
 
