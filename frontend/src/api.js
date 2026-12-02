@@ -8,7 +8,6 @@ async function request(path, options = {}) {
 
   const res = await fetch(`${API_BASE}/api${path}`, options);
   const text = await res.text();
-}
 
   let data = null;
   if (text) {
