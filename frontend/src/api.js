@@ -1,9 +1,14 @@
 
 const API_BASE = (import.meta.env.VITE_API_URL || "").replace(/\/+$/, "");
 
+console.log("API_BASE:", API_BASE);
+
 async function request(path, options = {}) {
+  console.log("Final URL:", `${API_BASE}/api${path}`);
+
   const res = await fetch(`${API_BASE}/api${path}`, options);
   const text = await res.text();
+}
 
   let data = null;
   if (text) {
